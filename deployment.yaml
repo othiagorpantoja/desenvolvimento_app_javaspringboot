@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aksapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aksapp
+  template:
+    metadata:
+      labels:
+        app: aksapp
+    spec:
+      containers:
+      - name: aksapp
+        image: aksregistry123.azurecr.io/aksapp:1.0
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aksapp-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: aksapp
+  ports:
+  - port: 80
+    targetPort: 8080
